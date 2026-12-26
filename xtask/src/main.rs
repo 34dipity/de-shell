@@ -6554,6 +6554,34 @@ fn main() {
     }
 
     #[test]
+    fn ci_uses_the_reviewed_mise_action_for_windows_archives() {
+        let root = repository_root();
+        let ci = std::fs::read_to_string(root.join(".github/workflows/ci.yml")).unwrap();
+        let selected: serde_json::Value = serde_json::from_slice(
+            &std::fs::read(root.join(".github/settings/selected-actions.json")).unwrap(),
+        )
+        .unwrap();
+        let installer = "jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28";
+        let actions: Vec<_> = ci
+            .lines()
+            .filter_map(|line| line.trim().strip_prefix("uses: "))
+            .filter_map(|uses| uses.split_whitespace().next())
+            .filter(|action| action.starts_with("jdx/mise-action@"))
+            .collect();
+        assert!(!actions.is_empty());
+        for action in actions {
+            assert_eq!(action, installer);
+        }
+        assert!(
+            selected["patterns_allowed"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|pattern| pattern == installer)
+        );
+    }
+
+    #[test]
     fn release_signing_action_is_present_in_the_selected_action_allowlist() {
         let root = repository_root();
         let release = std::fs::read_to_string(root.join(".github/workflows/release.yml")).unwrap();
