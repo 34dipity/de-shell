@@ -41,7 +41,7 @@ jobs:
         with:
           version: 2026.8.6
           cache: true
-          install_args: rust@1.98.0 go@1.27.0 actionlint@1.7.12 powershell@7.6.5
+          install_args: rust@1.98.0 go@1.27.0 actionlint@1.7.12 powershell@7.6.5 node@26.8.1
 
       - name: Install checksum-pinned Nushell
         shell: pwsh
@@ -118,7 +118,7 @@ jobs:
         with:
           version: 2026.8.6
           cache: true
-          install_args: rust@1.98.0 go@1.27.0 powershell@7.6.5 pipx:check-jsonschema@0.38.0
+          install_args: rust@1.98.0 go@1.27.0 powershell@7.6.5 pipx:check-jsonschema@0.38.0 node@26.8.1
 
       - name: Install checksum-pinned Nushell
         shell: pwsh
