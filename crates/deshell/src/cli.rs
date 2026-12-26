@@ -10486,6 +10486,23 @@ for line in sys.stdin:
     }
 
     #[cfg(unix)]
+    fn configure_javascript_action(root: &Path) {
+        approve_oracle_inputs(root);
+        let node_limits = |path: &Path| {
+            std::fs::read_to_string(path)
+                .unwrap()
+                .replace("memory_bytes = 1073741824", "memory_bytes = 8589934592")
+        };
+        let project = root.join(".deshell/project.toml");
+        let config = node_limits(&project)
+            .replacen("generator = \"rust\"", "generator = \"host\"", 1)
+            .replacen("target = \"rust\"", "target = \"host\"", 1);
+        std::fs::write(project, config).unwrap();
+        let scenario = root.join(".deshell/scenarios/default.toml");
+        std::fs::write(&scenario, node_limits(&scenario)).unwrap();
+    }
+
+    #[cfg(unix)]
     #[test]
     fn structured_host_generator_replaces_github_run_with_a_local_javascript_action() {
         let directory = tempfile::tempdir().unwrap();
@@ -10504,14 +10521,13 @@ for line in sys.stdin:
             ".github/workflows/ci.yml",
             workflow.as_bytes(),
         );
-        approve_oracle_inputs(directory.path());
-        let config_path = directory.path().join(".deshell/project.toml");
-        let config = std::fs::read_to_string(&config_path)
-            .unwrap()
-            .replacen("generator = \"rust\"", "generator = \"host\"", 1)
-            .replacen("target = \"rust\"", "target = \"host\"", 1)
-            .replace("memory_bytes = 1073741824", "memory_bytes = 8589934592");
-        std::fs::write(config_path, config).unwrap();
+        configure_javascript_action(directory.path());
+        let project = crate::project::load_config(directory.path()).unwrap();
+        let scenario_path = directory.path().join(".deshell/scenarios/default.toml");
+        let scenario =
+            crate::config::Scenario::decode(&std::fs::read_to_string(scenario_path).unwrap())
+                .unwrap();
+        assert_eq!(scenario.limits.memory_bytes, project.limits.memory_bytes);
         let root = path(directory.path());
         let planned = invoke_owned(vec![
             "deshell".into(),
