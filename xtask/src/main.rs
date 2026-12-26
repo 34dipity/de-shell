@@ -6354,6 +6354,9 @@ fn main() {
         assert!(ci.contains("- official-exporters"));
         assert!(ci.contains("- security-and-coverage"));
         assert!(ci.contains("cargo audit --db target/cargo-audit-db --deny warnings"));
+        let fuzz_audit = "cargo audit --db target/cargo-audit-db --no-fetch --file fuzz/Cargo.lock --deny warnings";
+        assert!(ci.contains(fuzz_audit));
+        assert!(mise.contains(fuzz_audit));
         assert!(ci.contains("cargo deny --locked check"));
         assert!(ci.contains("mise run test:schema-validator"));
         assert!(!ci.contains("--fail-under-lines 74"));
@@ -6438,6 +6441,31 @@ fn main() {
             exporters.contains("'init', '--root', $validationRoot, '--target', 'rust'"),
             "the marker-free exporter fixture must select an explicit v1 init target"
         );
+    }
+
+    #[test]
+    fn the_zlib_exception_covers_only_the_reviewed_foldhash_version() {
+        let policy = std::fs::read_to_string(repository_root().join("deny.toml")).unwrap();
+        let policy: toml::Table = toml::from_str(&policy).unwrap();
+        let licenses = policy["licenses"].as_table().unwrap();
+        let permits_zlib = |rule: &toml::Table| {
+            rule["allow"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|license| license.as_str() == Some("Zlib"))
+        };
+        assert!(!permits_zlib(licenses));
+        let allowed: Vec<_> = licenses
+            .get("exceptions")
+            .and_then(toml::Value::as_array)
+            .into_iter()
+            .flatten()
+            .filter_map(toml::Value::as_table)
+            .filter(|rule| permits_zlib(rule))
+            .map(|rule| rule["crate"].as_str().unwrap())
+            .collect();
+        assert_eq!(allowed, ["foldhash@0.2.0"]);
     }
 
     #[test]
@@ -6526,6 +6554,34 @@ fn main() {
     }
 
     #[test]
+    fn ci_uses_the_reviewed_mise_action_for_windows_archives() {
+        let root = repository_root();
+        let ci = std::fs::read_to_string(root.join(".github/workflows/ci.yml")).unwrap();
+        let selected: serde_json::Value = serde_json::from_slice(
+            &std::fs::read(root.join(".github/settings/selected-actions.json")).unwrap(),
+        )
+        .unwrap();
+        let installer = "jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28";
+        let actions: Vec<_> = ci
+            .lines()
+            .filter_map(|line| line.trim().strip_prefix("uses: "))
+            .filter_map(|uses| uses.split_whitespace().next())
+            .filter(|action| action.starts_with("jdx/mise-action@"))
+            .collect();
+        assert!(!actions.is_empty());
+        for action in actions {
+            assert_eq!(action, installer);
+        }
+        assert!(
+            selected["patterns_allowed"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|pattern| pattern == installer)
+        );
+    }
+
+    #[test]
     fn release_signing_action_is_present_in_the_selected_action_allowlist() {
         let root = repository_root();
         let release = std::fs::read_to_string(root.join(".github/workflows/release.yml")).unwrap();
@@ -6556,16 +6612,26 @@ fn main() {
         let installer = std::fs::read_to_string(&installer_path).unwrap();
 
         assert!(ci.matches("go@1.27.0").count() >= 2);
+        for tools in ["actionlint@1.7.12", "pipx:check-jsonschema@0.38.0"] {
+            let install = ci
+                .lines()
+                .find(|line| line.contains("install_args:") && line.contains(tools))
+                .unwrap();
+            let node = install
+                .split_whitespace()
+                .find(|tool| tool.starts_with("node@"));
+            assert_eq!(node, Some("node@26.8.1"));
+        }
         assert!(release.matches("go@1.27.0").count() >= 4);
         assert!(mise.contains("go = \"1.27.0\""));
         assert!(mise.contains("node = \"26.8.1\""));
-        assert!(mise.contains("python = \"3.12.3\""));
+        assert!(mise.contains("python = \"3.15.3\""));
         assert!(mise_lock.contains("[[tools.go]]"));
         assert!(mise_lock.contains("[[tools.node]]"));
         assert!(mise_lock.contains("[[tools.python]]"));
         assert!(mise_lock.contains("version = \"1.27.0\""));
         assert!(mise_lock.contains("version = \"26.8.1\""));
-        assert!(mise_lock.contains("version = \"3.12.3\""));
+        assert!(mise_lock.contains("version = \"3.15.3\""));
         for platform in [
             "linux-arm64",
             "linux-x64",
@@ -6592,6 +6658,7 @@ fn main() {
             "linux-x64",
             "macos-arm64",
             "macos-x64",
+            "windows-arm64",
             "windows-x64",
         ] {
             assert!(
