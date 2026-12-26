@@ -10509,7 +10509,8 @@ for line in sys.stdin:
         let config = std::fs::read_to_string(&config_path)
             .unwrap()
             .replacen("generator = \"rust\"", "generator = \"host\"", 1)
-            .replacen("target = \"rust\"", "target = \"host\"", 1);
+            .replacen("target = \"rust\"", "target = \"host\"", 1)
+            .replace("memory_bytes = 1073741824", "memory_bytes = 8589934592");
         std::fs::write(config_path, config).unwrap();
         let root = path(directory.path());
         let planned = invoke_owned(vec![
