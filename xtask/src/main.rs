@@ -6966,6 +6966,24 @@ fn main() {
     }
 
     #[test]
+    fn repository_setup_targets_the_cargo_repository() {
+        let root = repository_root();
+        let read = |name: &str| std::fs::read_to_string(root.join(name)).unwrap();
+        let repository = "34dipity/de-shell";
+        let url = format!("https://github.com/{repository}");
+        let settings: serde_json::Value =
+            serde_json::from_str(&read(".github/settings/repository.json")).unwrap();
+        assert_eq!(settings["homepage"], url);
+        assert!(read("Cargo.toml").contains(&format!("repository = \"{url}\"")));
+        let script = read("scripts/github-repository.ps1");
+        assert!(script.contains(&format!("$Repository = '{repository}'")));
+        let mise = read("mise.toml");
+        for mode in ["Apply", "Verify"] {
+            assert!(mise.contains(&format!("-Mode {mode} -Repository {repository}\"")));
+        }
+    }
+
+    #[test]
     fn public_docs_and_dependency_updates_are_rust_first_v1() {
         let root = repository_root();
         let readme = format!(
