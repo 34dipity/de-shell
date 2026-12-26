@@ -6444,6 +6444,31 @@ fn main() {
     }
 
     #[test]
+    fn the_zlib_exception_covers_only_the_reviewed_foldhash_version() {
+        let policy = std::fs::read_to_string(repository_root().join("deny.toml")).unwrap();
+        let policy: toml::Table = toml::from_str(&policy).unwrap();
+        let licenses = policy["licenses"].as_table().unwrap();
+        let permits_zlib = |rule: &toml::Table| {
+            rule["allow"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|license| license.as_str() == Some("Zlib"))
+        };
+        assert!(!permits_zlib(licenses));
+        let allowed: Vec<_> = licenses
+            .get("exceptions")
+            .and_then(toml::Value::as_array)
+            .into_iter()
+            .flatten()
+            .filter_map(toml::Value::as_table)
+            .filter(|rule| permits_zlib(rule))
+            .map(|rule| rule["crate"].as_str().unwrap())
+            .collect();
+        assert_eq!(allowed, ["foldhash@0.2.0"]);
+    }
+
+    #[test]
     fn solo_repository_ruleset_keeps_pr_checks_without_independent_approval() {
         let root = repository_root();
         let ruleset: serde_json::Value = serde_json::from_slice(
