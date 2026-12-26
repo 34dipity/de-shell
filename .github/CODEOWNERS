@@ -1,14 +1,14 @@
 # The default owner also covers files not listed more specifically below.
-* @P4suta
+* @34dipity
 
 # Changes to repository policy and supply-chain automation require owner review.
-/.github/ @P4suta
-/.github/workflows/ @P4suta
-/.github/rulesets/ @P4suta
-/scripts/github-repository.ps1 @P4suta
-/scripts/repository-guardrails.ps1 @P4suta
-/mise.toml @P4suta
-/mise.lock @P4suta
-/de-shell.opam @P4suta
-/de-shell.opam.locked @P4suta
-/SECURITY.md @P4suta
+/.github/ @34dipity
+/.github/workflows/ @34dipity
+/.github/rulesets/ @34dipity
+/scripts/github-repository.ps1 @34dipity
+/scripts/repository-guardrails.ps1 @34dipity
+/mise.toml @34dipity
+/mise.lock @34dipity
+/de-shell.opam @34dipity
+/de-shell.opam.locked @34dipity
+/SECURITY.md @34dipity
