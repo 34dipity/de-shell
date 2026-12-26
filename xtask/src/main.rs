@@ -6612,6 +6612,16 @@ fn main() {
         let installer = std::fs::read_to_string(&installer_path).unwrap();
 
         assert!(ci.matches("go@1.27.0").count() >= 2);
+        for tools in ["actionlint@1.7.12", "pipx:check-jsonschema@0.38.0"] {
+            let install = ci
+                .lines()
+                .find(|line| line.contains("install_args:") && line.contains(tools))
+                .unwrap();
+            let node = install
+                .split_whitespace()
+                .find(|tool| tool.starts_with("node@"));
+            assert_eq!(node, Some("node@26.8.1"));
+        }
         assert!(release.matches("go@1.27.0").count() >= 4);
         assert!(mise.contains("go = \"1.27.0\""));
         assert!(mise.contains("node = \"26.8.1\""));
