@@ -9,10 +9,9 @@ release.
 
 ## Reporting a vulnerability
 
-Do not open a public issue, discussion, pull request, or test fixture containing
-an exploitable vulnerability or secret. Use GitHub's
-[private vulnerability reporting](https://github.com/P4suta/de-shell/security/advisories/new)
-instead. Include:
+Keep exploitable vulnerabilities and secrets out of public issues, discussions, pull requests, and test fixtures.
+Use GitHub's [private vulnerability reporting](https://github.com/34dipity/de-shell/security/advisories/new).
+Include the following details in the report.
 
 - affected commit or version and platform;
 - the smallest safe reproduction and the relevant shell/interpreter;

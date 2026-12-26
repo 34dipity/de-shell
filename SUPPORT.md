@@ -1,9 +1,7 @@
 # Support
 
-Use [GitHub Discussions](https://github.com/P4suta/de-shell/discussions) for
-installation help, usage questions, interpretation of evidence, and early
-design ideas. Include the exact de-shell commit, platform, source shell, and a
-sanitized minimal example.
+Use [GitHub Discussions](https://github.com/34dipity/de-shell/discussions) for installation help, usage questions, interpretation of evidence, and early design ideas.
+Include the exact de-shell commit, platform, source shell, and a minimal example with sensitive information removed.
 
 Use the structured issue forms for reproducible defects and concrete feature
 contracts. The issue tracker is not a private support channel. Never attach

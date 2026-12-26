@@ -11,9 +11,8 @@ spaces. Maintainers may edit or remove content, close or lock threads, reject
 contributions, or temporarily or permanently restrict participation when needed
 to protect the community.
 
-For ordinary moderation concerns, contact the maintainer through the contact
-options on [@P4suta's GitHub profile](https://github.com/P4suta). For threats,
-abuse, or platform-policy violations, also use GitHub's report-content controls.
-Security vulnerabilities follow [SECURITY.md](SECURITY.md), not the moderation
-path. Reports are handled as privately and impartially as the available channel
-allows, with conflicts of interest disclosed where relevant.
+For routine moderation concerns, contact the maintainer through [@34dipity's GitHub profile](https://github.com/34dipity).
+Use GitHub's reporting tools for threats, abuse, or platform policy violations.
+Follow [SECURITY.md](SECURITY.md) for vulnerabilities.
+Maintainers handle reports impartially and keep them private as far as the channel allows.
+They disclose relevant conflicts of interest.
