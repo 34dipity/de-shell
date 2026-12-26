@@ -7014,7 +7014,7 @@ fn main() {
                 .unwrap();
         assert_eq!(
             renovate["extends"],
-            serde_json::json!(["github>P4suta/renovate-config"])
+            serde_json::json!(["github>34dipity/renovate-config"])
         );
         for narrowing_key in ["enabledManagers", "includePaths", "ignorePaths"] {
             assert!(
