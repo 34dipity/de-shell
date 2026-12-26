@@ -10544,7 +10544,14 @@ for line in sys.stdin:
             "--output".into(),
             path(&evidence),
         ]);
-        assert_eq!(verified.0, 0, "{}", String::from_utf8_lossy(&verified.2));
+        assert_eq!(
+            verified.0,
+            0,
+            "stdout {}\nstderr {}\nworkflow evidence {:?}",
+            String::from_utf8_lossy(&verified.1),
+            String::from_utf8_lossy(&verified.2),
+            std::fs::read_to_string(&evidence)
+        );
         let imported = invoke_owned(vec![
             "deshell".into(),
             "migrate".into(),
