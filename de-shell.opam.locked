@@ -8,9 +8,9 @@ corpus with the public Rust deshell implementation. This package is not shipped.
 maintainer: "de-shell contributors"
 authors: "de-shell contributors"
 license: "Apache-2.0"
-homepage: "https://github.com/P4suta/de-shell"
-bug-reports: "https://github.com/P4suta/de-shell/issues"
-dev-repo: "git+https://github.com/P4suta/de-shell.git"
+homepage: "https://github.com/34dipity/de-shell"
+bug-reports: "https://github.com/34dipity/de-shell/issues"
+dev-repo: "git+https://github.com/34dipity/de-shell.git"
 depends: [
   "dune" {= "3.24.2"}
   "ocaml" {= "5.5.0"}

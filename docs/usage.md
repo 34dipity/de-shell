@@ -1,7 +1,6 @@
 # Usage and development
 
-[![CI](https://github.com/P4suta/de-shell/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/P4suta/de-shell/actions/workflows/ci.yml)
-[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/P4suta/de-shell/badge)](https://securityscorecards.dev/viewer/?uri=github.com/P4suta/de-shell)
+[![CI](https://github.com/34dipity/de-shell/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/34dipity/de-shell/actions/workflows/ci.yml) [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/34dipity/de-shell/badge)](https://securityscorecards.dev/viewer/?uri=github.com/34dipity/de-shell)
 
 `de-shell` is a Rust shell-retirement migration oracle.
 It inventories standalone and embedded shell, lowers only the behavior it can prove into Effect IR v1, obtains ordinary project-native replacement proposals, and independently compares the original, IR, and replacement before an atomic retirement.

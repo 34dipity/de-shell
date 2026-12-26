@@ -389,4 +389,4 @@ All notable changes are documented here. No compatibility contract predates
 - Public OCaml library/runtime/install artifacts and legacy executable-name
   shims from the 0.1.0 distribution contract.
 
-[Unreleased]: https://github.com/P4suta/de-shell/commits/main
+[Unreleased]: https://github.com/34dipity/de-shell/commits/main
