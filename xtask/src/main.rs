@@ -6354,6 +6354,9 @@ fn main() {
         assert!(ci.contains("- official-exporters"));
         assert!(ci.contains("- security-and-coverage"));
         assert!(ci.contains("cargo audit --db target/cargo-audit-db --deny warnings"));
+        let fuzz_audit = "cargo audit --db target/cargo-audit-db --no-fetch --file fuzz/Cargo.lock --deny warnings";
+        assert!(ci.contains(fuzz_audit));
+        assert!(mise.contains(fuzz_audit));
         assert!(ci.contains("cargo deny --locked check"));
         assert!(ci.contains("mise run test:schema-validator"));
         assert!(!ci.contains("--fail-under-lines 74"));
