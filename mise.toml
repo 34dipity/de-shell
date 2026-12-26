@@ -54,11 +54,11 @@ run = "cargo run --locked -p xtask -- repository-guardrails"
 
 [tasks."github:apply"]
 description = "Apply the canonical GitHub repository settings and Rulesets"
-run = "pwsh -NoLogo -NoProfile -File scripts/github-repository.ps1 -Mode Apply -Repository P4suta/de-shell"
+run = "pwsh -NoLogo -NoProfile -File scripts/github-repository.ps1 -Mode Apply -Repository 34dipity/de-shell"
 
 [tasks."github:verify"]
 description = "Verify GitHub repository settings and Rulesets against the canonical policy"
-run = "pwsh -NoLogo -NoProfile -File scripts/github-repository.ps1 -Mode Verify -Repository P4suta/de-shell"
+run = "pwsh -NoLogo -NoProfile -File scripts/github-repository.ps1 -Mode Verify -Repository 34dipity/de-shell"
 
 [tasks."test:fast"]
 description = "Run deterministic unit and property tests"

@@ -6,7 +6,7 @@ param(
 
   [Parameter()]
   [ValidatePattern('^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$')]
-  [string] $Repository = 'P4suta/de-shell'
+  [string] $Repository = '34dipity/de-shell'
 )
 
 Set-StrictMode -Version Latest

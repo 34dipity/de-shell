@@ -1,7 +1,7 @@
 # Governance
 
-de-shell is maintained by [@P4suta](https://github.com/P4suta). Contributions
-are accepted under the Apache-2.0 license through reviewed pull requests.
+[@34dipity](https://github.com/34dipity) maintains de-shell.
+The project accepts contributions under the Apache-2.0 license through reviewed pull requests.
 
 Technical decisions prioritize, in order:
 
