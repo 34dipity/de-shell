@@ -6559,13 +6559,13 @@ fn main() {
         assert!(release.matches("go@1.27.0").count() >= 4);
         assert!(mise.contains("go = \"1.27.0\""));
         assert!(mise.contains("node = \"26.8.1\""));
-        assert!(mise.contains("python = \"3.12.3\""));
+        assert!(mise.contains("python = \"3.12.16\""));
         assert!(mise_lock.contains("[[tools.go]]"));
         assert!(mise_lock.contains("[[tools.node]]"));
         assert!(mise_lock.contains("[[tools.python]]"));
         assert!(mise_lock.contains("version = \"1.27.0\""));
         assert!(mise_lock.contains("version = \"26.8.1\""));
-        assert!(mise_lock.contains("version = \"3.12.3\""));
+        assert!(mise_lock.contains("version = \"3.12.16\""));
         for platform in [
             "linux-arm64",
             "linux-x64",
@@ -6592,6 +6592,7 @@ fn main() {
             "linux-x64",
             "macos-arm64",
             "macos-x64",
+            "windows-arm64",
             "windows-x64",
         ] {
             assert!(
