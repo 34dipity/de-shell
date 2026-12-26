@@ -155,6 +155,7 @@ run = [
 description = "Audit advisories, licenses, duplicate dependencies, and dependency sources"
 run = [
   "cargo audit --db target/cargo-audit-db --deny warnings",
+  "cargo audit --db target/cargo-audit-db --no-fetch --file fuzz/Cargo.lock --deny warnings",
   "cargo deny --locked check",
 ]
 

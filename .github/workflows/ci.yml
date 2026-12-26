@@ -7,7 +7,8 @@ on:
   pull_request:
   workflow_dispatch:
 
-permissions: read-all
+permissions:
+  contents: read
 
 env:
   MISE_AUTO_INSTALL: "false"
@@ -136,7 +137,9 @@ jobs:
           fallback: none
 
       - name: Audit the locked dependency graph with RustSec
-        run: cargo audit --db target/cargo-audit-db --deny warnings
+        run: |
+          cargo audit --db target/cargo-audit-db --deny warnings
+          cargo audit --db target/cargo-audit-db --no-fetch --file fuzz/Cargo.lock --deny warnings
 
       - name: Enforce advisory, license, duplicate, and source policy
         run: cargo deny --locked check
