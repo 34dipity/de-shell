@@ -1,6 +1,6 @@
 {
   "description": "Behavioral compiler for migrating shell automation into a typed Effect IR",
-  "homepage": "https://github.com/P4suta/de-shell",
+  "homepage": "https://github.com/34dipity/de-shell",
   "visibility": "public",
   "has_issues": true,
   "has_projects": false,
