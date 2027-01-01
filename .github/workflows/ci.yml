@@ -37,9 +37,9 @@ jobs:
           persist-credentials: false
 
       - name: Install mise toolchain
-        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+        uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
         with:
-          version: 2026.8.6
+          version: 2026.12.21
           cache: true
           install_args: rust@1.98.0 go@1.27.0 actionlint@1.7.12 powershell@7.6.5 node@26.8.1
 
@@ -114,9 +114,9 @@ jobs:
           persist-credentials: false
 
       - name: Install pinned Rust toolchain
-        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+        uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
         with:
-          version: 2026.8.6
+          version: 2026.12.21
           cache: true
           install_args: rust@1.98.0 go@1.27.0 powershell@7.6.5 pipx:check-jsonschema@0.38.0 node@26.8.1
 
@@ -128,12 +128,12 @@ jobs:
         run: rustup component add clippy rustfmt llvm-tools-preview
 
       - name: Install checksum-verified security and coverage tools
-        uses: taiki-e/install-action@6c6fd71fe4fb72c3697d269963d0e15df8adedad # v2.85.10
+        uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908 # v2.91.12
         with:
           tool: |
-            cargo-audit@0.22.2
-            cargo-deny@0.20.2
-            cargo-llvm-cov@0.8.7
+            cargo-audit@0.23.0
+            cargo-deny@0.22.3
+            cargo-llvm-cov@0.9.4
           fallback: none
 
       - name: Audit the locked dependency graph with RustSec
@@ -161,9 +161,9 @@ jobs:
           persist-credentials: false
 
       - name: Install the pinned toolchains
-        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+        uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
         with:
-          version: 2026.8.6
+          version: 2026.12.21
           cache: true
           install_args: rust@1.98.0 rust@nightly-2026-08-21 powershell@7.6.5
 
@@ -203,9 +203,9 @@ jobs:
           persist-credentials: false
 
       - name: Install pinned exporter toolchain
-        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+        uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
         with:
-          version: 2026.8.6
+          version: 2026.12.21
           cache: true
           install_args: rust@1.98.0 powershell@7.6.5 dagger@0.21.8
 
@@ -230,9 +230,9 @@ jobs:
           persist-credentials: false
 
       - name: Install pinned opam
-        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+        uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
         with:
-          version: 2026.8.6
+          version: 2026.12.21
           cache: true
           install_args: opam@2.5.2
 
